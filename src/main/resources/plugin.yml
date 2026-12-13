@@ -1,0 +1,488 @@
+name: BLAZELIFESTEAL
+version: '1.0.0'
+main: com.ayush.blazelifesteal.BlazeLifeStealPlugin
+api-version: '1.21'
+authors: [Ayush]
+description: Complete 10-Module SMP Core with Full Lands System for PaperMC 1.21.11
+softdepend: [Vault, PlaceholderAPI, PvPManager, ExcellentCrates]
+loadbefore: [Essentials, EssentialsX]
+
+commands:
+  blazelifesteal:
+    description: Main BLAZELIFESTEAL admin command
+    usage: /blazelifesteal <reload|version|help>
+    aliases: [bcore]
+
+  quests:
+    description: Open Quests GUI or manage quest commands
+    usage: /quests [help|reload|version]
+    aliases: [quest]
+    permission: blazelifesteal.quests
+
+  coinflip:
+    description: Open Coinflip GUI or manage bets
+    usage: /coinflip [create <amount>|remove all|reload|version]
+    aliases: [cf]
+    permission: blazelifesteal.coinflip
+
+  bounty:
+    description: Place, remove, and view player bounties
+    usage: /bounty [add <player> <amount>|remove <player>|reload|version]
+    permission: blazelifesteal.bounty
+
+  bounties:
+    description: View bounty claim and death leaderboards
+    usage: /bounties leaderboard [claims|deaths]
+    permission: blazelifesteal.bounties
+
+  bal:
+    description: View your current balance
+    usage: /bal
+    aliases: [balance]
+    permission: blazelifesteal.balance
+
+  baltop:
+    description: Open the balance leaderboard
+    usage: /baltop
+    permission: blazelifesteal.balance
+
+  shardstop:
+    description: Open the shard leaderboard
+    usage: /shardstop
+    permission: blazelifesteal.shardstop
+
+  kill:
+    description: Open a confirmation menu to kill yourself
+    usage: /kill
+    permission: blazelifesteal.kill
+
+  customenchantment:
+    description: Give custom enchantment books (operators only)
+    usage: /customenchantment give <player> <type> <amount>
+    aliases: [customenchant]
+
+  mail:
+    description: Send mail to online or offline players or delete mail you sent
+    usage: /mail <send <player> <message>|delete all>
+    permission: blazelifesteal.mail
+
+  mails:
+    description: View your mailbox
+    usage: /mails
+    permission: blazelifesteal.mail
+
+  afkzone:
+    description: Manage AFK zones and wand
+    usage: /afkzone <create|delete|wand|help|reload|version>
+
+  shardshop:
+    description: Open the Shard and Spawner shop
+    usage: /shardshop
+    aliases: [afkshop]
+    permission: blazelifesteal.shardshop
+
+  daily:
+    description: Claim 24-hour daily shards
+    usage: /daily
+    permission: blazelifesteal.daily
+
+  dailyrewards:
+    description: Open Daily Rewards GUI
+    usage: /dailyrewards [help|reload|version]
+    permission: blazelifesteal.dailyrewards
+
+  playtimerewards:
+    description: Open 200-tier Playtime Rewards GUI
+    usage: /playtimerewards
+    permission: blazelifesteal.playtimerewards
+
+  stats:
+    description: View player statistics GUI
+    usage: /stats [player]
+    aliases: [profile]
+    permission: blazelifesteal.stats
+
+  level:
+    description: View player level or leaderboard
+    usage: /level [player|leaderboard]
+    permission: blazelifesteal.level
+
+  playtime:
+    description: View playtime or leaderboard
+    usage: /playtime [leaderboard]
+    permission: blazelifesteal.playtime
+
+  killstreak:
+    description: View killstreak or leaderboard
+    usage: /killstreak [player|leaderboard]
+    permission: blazelifesteal.killstreak
+
+  settings:
+    description: Open personal player settings GUI
+    usage: /settings
+    permission: blazelifesteal.settings
+
+  store:
+    description: View server store link
+    usage: /store
+    permission: blazelifesteal.info
+
+  youtube:
+    description: View server YouTube link
+    usage: /youtube
+    permission: blazelifesteal.info
+
+  media:
+    description: View media rank info
+    usage: /media
+    permission: blazelifesteal.info
+
+  medel:
+    description: Claim monthly 2 free skeleton spawners
+    usage: /medel
+    permission: blazelifesteal.medel
+
+  announcement:
+    description: Broadcast screen title and Ender Dragon sound
+    usage: /announcement <message>
+    aliases: [annoucement]
+
+  duel:
+    description: Challenge a player to a 1v1 duel
+    usage: /duel <player|accept|deny|bet>
+    permission: blazelifesteal.duel
+
+  specialweapons:
+    description: Give custom special weapons and armor
+    usage: /specialweapons give <player> <type> <amount>
+
+  sellwand:
+    description: Give non-stackable Sellwands
+    usage: /sellwand give <player> <level> <amount>
+
+  claim:
+    description: Claim the chunk you stand in (or the chunk you face at a border)
+    usage: /claim [radius 0-4]
+    permission: blazelifesteal.lands.claim
+
+  bank:
+    description: Deposit or take money from your Land bank
+    usage: /bank <deposit|take> <amount>
+    permission: blazelifesteal.lands.bank
+
+  lands:
+    description: Complete Land Claiming, Nations and Wars GUI and commands
+    usage: /lands [menu|create|delete|claim|claims|unclaim|autoclaim|selection|view|map|trust|untrust|accept|deny|ban|unban|role|flag|subarea|spawn|setspawn|unstuck|wild|chat|bank|baltop|taxes|rent|sell|top|nation|war|admin|reload|help|here|list|inspect|rename|desc|transfer|kick|invite]
+    aliases: [land]
+    permission: blazelifesteal.lands
+
+  tag:
+    description: Create or delete tags, or open the tags menu
+    usage: /tag [create|delete] [name] [description]
+    permission: blazelifesteal.tags
+  tags:
+    description: Open the tags menu
+    usage: /tags
+    permission: blazelifesteal.tags
+  chatcolour:
+    description: Open the chat colour menu or manage chat colours
+    usage: /chatcolour [create <colour>|delete <slot>]
+    aliases: [chatcolor]
+    permission: blazelifesteal.chatcolour
+  namecolour:
+    description: Open the name colour menu or manage name colours
+    usage: /namecolour [create <colour>|delete <slot>]
+    aliases: [namecolor]
+    permission: blazelifesteal.namecolour
+  namecolours:
+    description: Open the name colour menu
+    usage: /namecolours
+    permission: blazelifesteal.namecolour
+  msg:
+    description: Send a private message
+    usage: /msg <player> <message>
+    aliases: [tell, whisper, w]
+    permission: blazelifesteal.msg
+  reply:
+    description: Reply to the last private message
+    usage: /reply <message>
+    aliases: [r]
+    permission: blazelifesteal.msg
+  ignore:
+    description: Ignore or unignore a player
+    usage: /ignore [player]
+    permission: blazelifesteal.ignore
+  chatgames:
+    description: Start, stop or reload chat games
+    usage: /chatgames <start|stop|reload>
+  pet:
+    description: Spawn a rideable pet (operators only)
+    usage: /pet <mob>
+  shardpay:
+    description: Pay virtual shards to another player
+    usage: /shardpay <player> <amount>
+    permission: blazelifesteal.shardpay
+
+  warps:
+    description: Open the warps GUI
+    usage: /warps
+    permission: blazelifesteal.warps
+  warp:
+    description: Teleport to a warp or manage warps
+    usage: /warp <name|create|delete|list>
+    permission: blazelifesteal.warps
+  nickname:
+    description: Set or reset your nickname
+    usage: /nickname <name|reset>
+    permission: blazelifesteal.nickname
+  report:
+    description: Report a player to the staff
+    usage: /report <player> <reason> or /report view
+    permission: blazelifesteal.report
+  guide:
+    description: View the server command guide
+    usage: /guide
+    permission: blazelifesteal.guide
+
+  maintenance:
+    description: Toggle maintenance mode or allow a player to join
+    usage: /maintenance <add <player>|on|off>
+
+  lifesteal:
+    description: LifeSteal hearts, withdraw, revive beacon, leaderboard
+    usage: /ls <help|hearts|withdraw|top|checkcraft|version> [player] [amount]
+    aliases: [ls, life, hearts]
+
+  sus:
+    description: Open the suspicious players menu (staff only)
+    usage: /sus [stop]
+    permission: blazelifesteal.sus
+
+  koth:
+    description: King of the Hill
+    usage: /koth <help|start|stop|setpos1|setpos2|settime|status|top|reload>
+    aliases: [kingofthehill]
+
+permissions:
+  blazelifesteal.tags:
+    default: true
+  blazelifesteal.chatcolour:
+    default: true
+  blazelifesteal.namecolour:
+    default: true
+  blazelifesteal.msg:
+    default: true
+  blazelifesteal.ignore:
+    default: true
+  blazelifesteal.shardpay:
+    default: true
+  blazelifesteal.warps:
+    default: true
+  blazelifesteal.warps.admin:
+    default: op
+  blazelifesteal.nickname:
+    default: true
+  blazelifesteal.report:
+    default: true
+  blazelifesteal.report.view:
+    default: op
+  blazelifesteal.guide:
+    default: true
+  blazelifesteal.maintenance:
+    default: op
+  blazelifesteal.lifesteal:
+    default: true
+  blazelifesteal.lifesteal.use:
+    default: true
+  blazelifesteal.lifesteal.withdraw:
+    default: true
+  blazelifesteal.lifesteal.checkcraft:
+    default: true
+  blazelifesteal.lifesteal.admin:
+    default: op
+  blazelifesteal.lifesteal.setheart:
+    default: op
+  blazelifesteal.lifesteal.giveheart:
+    default: op
+  blazelifesteal.lifesteal.takeheart:
+    default: op
+  blazelifesteal.lifesteal.setmaxhearts:
+    default: op
+  blazelifesteal.lifesteal.maxheartlimit:
+    default: op
+  blazelifesteal.lifesteal.setheartitem:
+    default: op
+  blazelifesteal.lifesteal.status:
+    default: op
+  blazelifesteal.lifesteal.revive:
+    default: op
+  blazelifesteal.lifesteal.eliminate:
+    default: op
+  blazelifesteal.lifesteal.reload:
+    default: op
+  blazelifesteal.lifesteal.beacon:
+    default: true
+  blazelifesteal.sus:
+    default: op
+  blazelifesteal.antixray:
+    default: op
+  blazelifesteal.koth.admin:
+    default: op
+  blazelifesteal.chat.admin:
+    default: op
+  blazelifesteal.chatgames.admin:
+    default: op
+  blazelifesteal.pet:
+    default: op
+  blazelifesteal.admin:
+    default: op
+  blazelifesteal.quests:
+    default: true
+  blazelifesteal.quests.admin:
+    default: op
+  blazelifesteal.coinflip:
+    default: true
+  blazelifesteal.coinflip.admin:
+    default: op
+  blazelifesteal.bounty:
+    default: true
+  blazelifesteal.bounty.admin:
+    default: op
+  blazelifesteal.bounties:
+    default: true
+  blazelifesteal.balance:
+    default: true
+  blazelifesteal.shardstop:
+    default: true
+  blazelifesteal.kill:
+    default: true
+  blazelifesteal.customenchantment:
+    default: op
+  blazelifesteal.mail:
+    default: true
+  blazelifesteal.afkzone.admin:
+    default: op
+  blazelifesteal.shardshop:
+    default: true
+  blazelifesteal.daily:
+    default: true
+  blazelifesteal.dailyrewards:
+    default: true
+  blazelifesteal.dailyrewards.admin:
+    default: op
+  blazelifesteal.playtimerewards:
+    default: true
+  blazelifesteal.stats:
+    default: true
+  blazelifesteal.level:
+    default: true
+  blazelifesteal.playtime:
+    default: true
+  blazelifesteal.killstreak:
+    default: true
+  blazelifesteal.settings:
+    default: true
+  blazelifesteal.info:
+    default: true
+  blazelifesteal.medel:
+    default: true
+  blazelifesteal.announcement:
+    default: op
+  blazelifesteal.duel:
+    default: true
+  blazelifesteal.specialweapons:
+    default: op
+  blazelifesteal.sellwand:
+    default: op
+  blazelifesteal.lands:
+    default: true
+  blazelifesteal.lands.admin:
+    default: op
+  blazelifesteal.lands.bypass:
+    default: op
+  blazelifesteal.lands.wild:
+    default: true
+  blazelifesteal.lands.nation:
+    default: true
+  blazelifesteal.lands.war:
+    default: true
+
+  # One LuckPerms node for each /lands subcommand. Give or negate them per rank.
+  blazelifesteal.lands.view:
+    default: true
+  blazelifesteal.lands.create:
+    default: true
+  blazelifesteal.lands.delete:
+    default: true
+  blazelifesteal.lands.claim:
+    default: true
+  blazelifesteal.lands.claims:
+    default: true
+  blazelifesteal.lands.unclaim:
+    default: true
+  blazelifesteal.lands.autoclaim:
+    default: true
+  blazelifesteal.lands.selection:
+    default: true
+  blazelifesteal.lands.map:
+    default: true
+  blazelifesteal.lands.trust:
+    default: true
+  blazelifesteal.lands.untrust:
+    default: true
+  blazelifesteal.lands.accept:
+    default: true
+  blazelifesteal.lands.deny:
+    default: true
+  blazelifesteal.lands.ban:
+    default: true
+  blazelifesteal.lands.unban:
+    default: true
+  blazelifesteal.lands.role:
+    default: true
+  blazelifesteal.lands.flag:
+    default: true
+  blazelifesteal.lands.subarea:
+    default: true
+  blazelifesteal.lands.spawn:
+    default: true
+  blazelifesteal.lands.setspawn:
+    default: true
+  blazelifesteal.lands.unstuck:
+    default: true
+  blazelifesteal.lands.chat:
+    default: true
+  blazelifesteal.lands.bank:
+    default: true
+  blazelifesteal.lands.baltop:
+    default: true
+  blazelifesteal.lands.taxes:
+    default: true
+  blazelifesteal.lands.rent:
+    default: true
+  blazelifesteal.lands.sell:
+    default: true
+  blazelifesteal.lands.top:
+    default: true
+  blazelifesteal.lands.help:
+    default: true
+  blazelifesteal.lands.here:
+    default: true
+  blazelifesteal.lands.list:
+    default: true
+  blazelifesteal.lands.inspect:
+    default: true
+  blazelifesteal.lands.rename:
+    default: true
+  blazelifesteal.lands.desc:
+    default: true
+  blazelifesteal.lands.transfer:
+    default: true
+  blazelifesteal.lands.kick:
+    default: true
+  blazelifesteal.lands.invite:
+    default: true
+  blazelifesteal.lands.reload:
+    default: op
+  # Claim limit per rank: give the rank a node like blazelifesteal.lands.claims.50
+  # in LuckPerms. 0 means no limit. The highest node wins.

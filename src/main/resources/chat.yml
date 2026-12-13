@@ -1,0 +1,20 @@
+# ==============================================================================
+# BLAZELIFESTEAL Tags, Chat Colours and Name Colours
+# ==============================================================================
+# Operators create these in game:
+#   /tag create <tagname> <description>
+#   /chatcolour create <colour code>
+#   /namecolour create <colour code>
+#
+# Give a rank access with LuckPerms:
+#   blazelifesteal.tag.<tag id>
+#   blazelifesteal.chatcolour.<slot>
+#   blazelifesteal.namecolour.<slot>
+# Operators (blazelifesteal.chat.admin) can use everything.
+# ==============================================================================
+
+tags: {}
+
+chat-colours: {}
+
+name-colours: {}
