@@ -417,8 +417,12 @@ lifesteal:
   # Anti alt / anti exploit
   anti-alt:
     enabled: true
+    # The check runs on every join, so waiting and logging in again
+    # does not hide an alt. An account that is old enough or has
+    # played long enough is never flagged.
     # Accounts newer than this are watched.
     min-account-age-days: 3
+    min-main-playtime-minutes: 60
     # Accounts on one IP above this number are flagged.
     max-accounts-per-ip: 2
     # Max hearts one IP can gain per day. 0 = unlimited.
